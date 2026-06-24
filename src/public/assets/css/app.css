@@ -1,0 +1,278 @@
+/* ═══════════════════════════════════════════════════════
+   学友帮 - 自定义样式
+   ═══════════════════════════════════════════════════════ */
+
+/* ── 全局 ── */
+:root {
+    --primary: #0d6efd;
+    --success: #198754;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --info: #0dcaf0;
+    --dark: #212529;
+    --light: #f8f9fa;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f5f7fa;
+}
+
+main {
+    flex: 1;
+}
+
+/* ── 导航栏 ── */
+.navbar {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+/* ── 卡片悬停 ── */
+.hover-shadow {
+    transition: all 0.2s ease;
+}
+.hover-shadow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important;
+}
+
+/* ── 任务卡片 ── */
+.task-card {
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+.task-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* ── 状态标签 ── */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+.status-pending       { background: #e3f2fd; color: #1565c0; }
+.status-in_progress   { background: #fff3e0; color: #e65100; }
+.status-submitted     { background: #e8f5e9; color: #2e7d32; }
+.status-completed     { background: #e8f5e9; color: #1b5e20; }
+.status-cancelled     { background: #fce4ec; color: #c62828; }
+.status-dispute       { background: #fce4ec; color: #b71c1c; }
+.status-expired       { background: #f5f5f5; color: #616161; }
+.status-draft         { background: #f5f5f5; color: #9e9e9e; }
+
+/* ── 信用徽章 ── */
+.credit-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.credit-excellent { background: linear-gradient(135deg, #ffd700, #ffb300); color: #5d4037; }
+.credit-good      { background: #e3f2fd; color: #1565c0; }
+.credit-normal    { background: #e8f5e9; color: #2e7d32; }
+.credit-poor      { background: #fff3e0; color: #e65100; }
+
+/* ── 倒计时 ── */
+.countdown-urgent {
+    color: #dc3545;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ── 聊天消息气泡 ── */
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 16px;
+    border-radius: 18px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+.message-sent {
+    background: var(--primary);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+.message-received {
+    background: #e9ecef;
+    color: #212529;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+.message-system {
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.8rem;
+    margin: 10px 0;
+}
+
+/* ── 星级评分 ── */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+.star-rating input {
+    display: none;
+}
+.star-rating label {
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #ddd;
+    padding: 0 2px;
+    transition: color 0.2s;
+}
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffc107;
+}
+
+/* ── 步骤进度条 ── */
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+.progress-steps::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: #e9ecef;
+    z-index: 0;
+}
+.step-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+.step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 5px;
+    font-size: 0.85rem;
+}
+.step-item.active .step-circle {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+}
+.step-item.completed .step-circle {
+    border-color: var(--success);
+    background: var(--success);
+    color: white;
+}
+
+/* ── 空状态 ── */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #adb5bd;
+}
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* ── 图片上传区域 ── */
+.upload-zone {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 30px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--primary);
+    background: #f0f7ff;
+}
+.upload-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+.upload-preview-item {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.upload-preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.upload-preview-item .remove-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── 管理后台侧边栏 ── */
+.admin-sidebar {
+    min-height: calc(100vh - 56px);
+    background: #212529;
+}
+.admin-sidebar .nav-link {
+    color: #adb5bd;
+    padding: 10px 20px;
+    transition: all 0.2s;
+}
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+    color: white;
+    background: rgba(255,255,255,0.1);
+}
+.admin-sidebar .nav-link i {
+    width: 20px;
+    margin-right: 8px;
+}
+
+/* ── 响应式 ── */
+@media (max-width: 767px) {
+    .navbar-brand { font-size: 1.1rem; }
+    .display-4 { font-size: 2rem; }
+    .message-bubble { max-width: 85%; }
+}

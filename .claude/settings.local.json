@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip3 list *)",
+      "Bash(antiword *)",
+      "Bash(mysql *)",
+      "Bash(python3 -c ' *)",
+      "Bash(awk 'NR==220{print \"            sel.value = parent.children[0].id; // auto-select\"}1' resources/views/tasks/create.php)",
+      "Bash(mv /tmp/create_fixed.php resources/views/tasks/create.php)",
+      "Bash(awk 'BEGIN{found=0} /function selectCategory/{found=1; print; next} found && /^}$/{print \"    sel.value = parent.children[0].id;\"; print \"    }\"; print \"    document.getElementById\\('\\\\''selectedCategory'\\\\''\\).value = parentId;\"; print \"}\"; found=0; next} found{print}' resources/views/tasks/create.php)",
+      "Read(//tmp/**)",
+      "Bash(php *)"
+    ]
+  }
+}

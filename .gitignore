@@ -1,0 +1,23 @@
+# 上传的用户文件（含个人信息，不上传）
+src/public/assets/uploads/
+
+# 运行时文件
+src/storage/logs/
+src/storage/cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 环境配置（含数据库密码，用 .env.example 代替）
+# src/.env
+
+# 临时文件
+*.tmp
+*.log
+src/.env
