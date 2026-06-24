@@ -33,12 +33,22 @@ class Database
         );
 
         try {
+            // 确保 charset 始终有有效值
+            $charset = $this->config['charset'] ?: 'utf8mb4';
+
             $this->pdo = new PDO($dsn, $this->config['username'], $this->config['password'], [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
-                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES {$this->config['charset']}",
+                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES {$charset} COLLATE {$this->config['collation']}",
             ]);
+
+            // 验证连接 charset 是否设置成功（防止部分环境下 SET NAMES 不生效）
+            $actual = $this->pdo->query("SHOW VARIABLES LIKE 'character_set_client'")->fetch();
+            if ($actual && ($actual['Value'] ?? '') !== $charset) {
+                // 强制执行 SET NAMES
+                $this->pdo->exec("SET NAMES {$charset} COLLATE {$this->config['collation']}");
+            }
         } catch (PDOException $e) {
             throw new \RuntimeException("数据库连接失败: " . $e->getMessage());
         }

@@ -4,6 +4,9 @@
 -- 字符集: utf8mb4
 -- ═══════════════════════════════════════════════════════════
 
+-- 确保客户端连接使用 utf8mb4，防止导入时中文变问号
+SET NAMES utf8mb4;
+
 -- 创建数据库
 CREATE DATABASE IF NOT EXISTS `xueyou_bang`
     DEFAULT CHARACTER SET utf8mb4
