@@ -98,7 +98,7 @@ $skills = $skills ?? [];
 </div>
 
 <script>
-const skills = <?= json_encode(array_column($skills, 'skill_name')) ?>;
+const skills = <?= json_encode(array_column($skills, 'skill_name'), JSON_UNESCAPED_UNICODE) ?>;
 const MAX_SKILLS = 10;
 
 function addSkill() {

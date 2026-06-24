@@ -4,21 +4,21 @@
  * 应用配置文件
  */
 return [
-    'name' => getenv('APP_NAME', '学友帮'),
-    'env'  => getenv('APP_ENV', 'development'),
-    'debug'=> getenv('APP_DEBUG', 'true') === 'true',
-    'url'  => getenv('APP_URL', 'http://localhost'),
+    'name' => env('APP_NAME', '学友帮'),
+    'env'  => env('APP_ENV', 'development'),
+    'debug'=> env('APP_DEBUG', 'true') === 'true',
+    'url'  => env('APP_URL', 'http://localhost'),
 
     // 系统配置
     'platform' => [
-        'commission_rate'       => (int) getenv('PLATFORM_COMMISSION', 5),     // 平台佣金比例(%)
-        'default_credit_score'  => (int) getenv('DEFAULT_CREDIT_SCORE', 60),   // 默认信用分
-        'new_user_bonus'        => (int) getenv('NEW_USER_BONUS', 50),         // 新用户赠送学友币
-        'task_expire_hours'     => (int) getenv('TASK_EXPIRE_HOURS', 24),      // 委托超时小时数
-        'auto_confirm_hours'    => (int) getenv('AUTO_CONFIRM_HOURS', 24),     // 自动确认小时数
-        'arbitration_accept_hours' => (int) getenv('ARBITRATION_ACCEPT_HOURS', 12), // 仲裁建议接受小时数
-        'review_auto_days'      => (int) getenv('REVIEW_AUTO_DAYS', 7),        // 自动评价天数
-        'draft_expire_days'     => (int) getenv('DRAFT_EXPIRE_DAYS', 30),      // 草稿过期天数
+        'commission_rate'       => (int) env('PLATFORM_COMMISSION', 5),     // 平台佣金比例(%)
+        'default_credit_score'  => (int) env('DEFAULT_CREDIT_SCORE', 60),   // 默认信用分
+        'new_user_bonus'        => (int) env('NEW_USER_BONUS', 50),         // 新用户赠送学友币
+        'task_expire_hours'     => (int) env('TASK_EXPIRE_HOURS', 24),      // 委托超时小时数
+        'auto_confirm_hours'    => (int) env('AUTO_CONFIRM_HOURS', 24),     // 自动确认小时数
+        'arbitration_accept_hours' => (int) env('ARBITRATION_ACCEPT_HOURS', 12), // 仲裁建议接受小时数
+        'review_auto_days'      => (int) env('REVIEW_AUTO_DAYS', 7),        // 自动评价天数
+        'draft_expire_days'     => (int) env('DRAFT_EXPIRE_DAYS', 30),      // 草稿过期天数
     ],
 
     // 委托限制配置（按用户身份等级）

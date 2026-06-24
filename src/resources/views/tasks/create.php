@@ -203,7 +203,7 @@ $config = app_config();
 
 <script>
 // ── 分类选择 ──
-var catData = <?= json_encode($categories) ?>;
+var catData = <?= json_encode($categories, JSON_UNESCAPED_UNICODE) ?>;
 // 分类二级联动
 function loadSubCategories() {
     var parentId = document.getElementById('parentCategory').value;

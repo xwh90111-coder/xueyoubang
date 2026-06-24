@@ -73,6 +73,11 @@ require_once BASE_PATH . '/app/Helpers/functions.php';
 // 设置时区
 date_default_timezone_set('Asia/Shanghai');
 
+// 设置字符编码 - 确保所有字符串操作使用 UTF-8
+mb_internal_encoding('UTF-8');
+mb_http_output('UTF-8');
+ini_set('default_charset', 'UTF-8');
+
 // 设置错误报告
 if (env('APP_DEBUG', 'true') === 'true') {
     ini_set('display_errors', '1');
